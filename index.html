@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNA Review Lab | Honors Biology</title>
+<style>
+:root{color-scheme:light;--paper:#f2f6f5;--ink:#183031;--muted:#405858;--teal:#125d55;--lime:#d7ff97;--line:#bdceca;--white:#fff;--red:#fff0f0;--round:17px}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui,-apple-system,sans-serif}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #6245ad;outline-offset:4px}button:disabled{cursor:default}h1,h2,h3,p{margin:0}h1{font-size:clamp(2.4rem,7vw,4.6rem);line-height:1;letter-spacing:-.055em}h2{font-size:clamp(1.65rem,4vw,2.35rem);line-height:1.1;letter-spacing:-.03em}h3{font-size:1.15rem;line-height:1.2}.wrap{width:min(1050px,calc(100% - 36px));margin:auto}.hero{background:#123737;color:#fff;position:relative;overflow:hidden;padding:38px 0 32px}.hero .wrap{position:relative}.hero p:not(.eyebrow){margin-top:11px;color:#e7f7ed;max-width:550px}.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800}.hero .eyebrow{color:var(--lime);margin-bottom:12px}.helix{position:absolute;right:1.5%;top:-35px;width:min(38%,360px);height:250px;opacity:.32;transform:rotate(-15deg);pointer-events:none}main{padding:28px 0 34px}.menuhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.menuhead p{color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}.card{border:1px solid var(--line);border-radius:var(--round);background:var(--white);text-align:left;padding:16px 18px;display:grid;grid-template-columns:44px 1fr 16px;gap:12px;align-items:start}.card:hover{border-color:var(--teal);background:#f7fffa}.badge{height:36px;min-width:36px;display:grid;place-items:center;border-radius:10px;color:var(--teal);background:#e1f2e9;font-weight:800}.card strong{display:block;font-size:1.08rem}.card small{display:block;color:var(--muted);line-height:1.35;margin-top:4px}.card .arrow{color:var(--teal)}.mode{border:1px solid var(--line);background:white;border-radius:var(--round);padding:clamp(14px,3.3vw,28px)}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}.tab,.secondary,.primary,.next,.back{border-radius:10px;border:1px solid var(--line);background:#fff;padding:7px 13px;font-weight:720}.tab[aria-current=true]{background:#e4f5eb;border-color:var(--teal);color:#104c46}.back{margin-bottom:13px}.primary{color:white;background:var(--teal);border-color:var(--teal)}.next{background:var(--lime);border-color:#6e943f}.mode .eyebrow{color:var(--teal);margin-bottom:5px}.instruction{color:var(--muted);margin:7px 0 14px}.bankbox{padding:12px 14px;background:#ecf5f1;border:1px solid #c2dad1;border-radius:12px}.bank{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}.tile{border:1px solid #5d827a;padding:6px 11px;border-radius:8px;background:white;cursor:grab;font-weight:650;min-height:42px}.tile[aria-pressed=true]{background:var(--lime);border-color:#41601e}.tile:disabled{opacity:.43;cursor:default}.tip{font-size:.87rem;color:var(--muted);margin:7px 0 0}.diagram{margin:16px 0 12px;background:#f4f8f7;border:1px solid var(--line);border-radius:12px;padding:12px}.diagram p{color:var(--muted);font-size:.9rem;margin-top:6px}.diagram svg{width:min(100%,560px);height:auto;display:block;margin:0 auto}.diagram svg text{fill:var(--ink);font:700 14px system-ui}.diagram svg .em{fill:var(--teal);font-size:15px}.slotgrid{display:grid;gap:8px;padding-top:12px}.slotgrid.cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,168px),1fr))}.slotgrid.lanes{grid-template-columns:repeat(2,minmax(0,1fr))}.lanehead{grid-column:1/-1;font-weight:800;color:var(--teal);margin-top:5px}.slot{display:flex;flex-direction:column;text-align:left;align-items:flex-start;justify-content:space-between;border:1px dashed #68847c;min-height:67px;padding:8px 11px;border-radius:9px;background:#fcfefd;min-width:0;overflow-wrap:anywhere}.slot b{font-size:.94rem}.slot span{font-size:.95rem;margin-top:3px}.slot:not(.filled) span{color:var(--muted)}.slot.filled{border-style:solid;background:#edf7f3}.slot.good{border:2px solid #236044;background:#e7f5e9}.slot.bad{border:2px solid #a83237;background:var(--red)}.slot.good .mark{color:#185c36}.slot.bad .mark{color:#921b28}.live-control{display:flex;align-items:center;gap:7px;padding:5px 4px;font-weight:650}.live-control input{width:17px;height:17px;accent-color:var(--teal)}.slot.over{outline:3px dotted var(--teal);outline-offset:2px}.mark{font-size:.81rem!important;font-weight:800}.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}.feedback{margin-top:12px;font-weight:650}.feedback:empty{display:none}.review{margin-top:10px;border:1px solid var(--line);border-radius:9px;padding:9px 12px}.review summary{font-weight:700;cursor:pointer}.review ul{padding-left:22px;margin:7px 0}.review li+li{margin-top:6px}.note{color:var(--muted);font-size:.875rem;margin-top:16px}footer{border-top:1px solid var(--line);color:var(--muted);padding:15px 0 24px;font-size:.86rem}.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.help{margin-top:18px;color:var(--muted)}.help summary{cursor:pointer;font-weight:690}.help p{max-width:700px}.chip{display:inline-block;padding:3px 9px;background:#e5f3ed;border-radius:50px;font-size:.8rem;font-weight:750;color:var(--teal);margin-top:9px}.question{display:grid;gap:7px;padding-top:12px}.choice{border:1px solid var(--line);padding:8px 11px;border-radius:8px;background:#fff;text-align:left}.choice[aria-pressed=true]{background:#e7f5ec;border:2px solid var(--teal)}[hidden]{display:none!important}.base{fill:#d8eee4;stroke:#47786e}.bond{stroke:#63948a;stroke-width:2}.backbone{stroke:#144c47;stroke-width:4;stroke-linecap:round}.dashed{stroke-dasharray:5 5}
+@media(max-width:620px){.helix{display:none}.hero{padding:25px 0 22px}.wrap{width:calc(100% - 24px)}.card{padding:13px 12px}.slotgrid.lanes{grid-template-columns:1fr}}
+.interactive-diagram{margin:16px 0 12px;padding:clamp(8px,2.2vw,16px);background:#f4f8f7;border:1px solid var(--line);border-radius:12px}
+.model-stage{position:relative;max-width:640px;margin:auto;isolation:isolate}
+.model-stage>svg{display:block;width:100%;height:auto;pointer-events:none}
+.model-stage svg text{font:700 19px system-ui;fill:var(--ink)}
+.model-stage svg .small-label{font-size:16px}.model-stage svg .panel-heading{font-size:20px;fill:var(--teal)}
+.model-stage svg .old{fill:none;stroke:#184d49;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.model-stage svg .new-line{fill:none;stroke:#3f5e83;stroke-width:4;stroke-linecap:round}
+.model-stage svg .primer{fill:none;stroke:#7b501b;stroke-width:7;stroke-linecap:round}
+.model-stage svg .leader{fill:none;stroke:#607779;stroke-width:1.8;stroke-dasharray:3 3}
+.model-stage svg .point{fill:#fff;stroke:#184d49;stroke-width:2.5}
+.model-stage svg .arrow-line{fill:none;stroke:#184d49;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.picture-caption{color:var(--muted);font-size:.9rem;margin:8px auto 0;max-width:640px}
+.picture-slot.slot{position:absolute;transform:translate(-50%,-50%);z-index:1;display:grid;place-content:center;justify-items:center;text-align:center;min-height:40px;padding:3px 2px;border-width:2px;line-height:1.1;gap:1px}
+.picture-slot.slot span{margin:0;font-size:clamp(.72rem,1.8vw,.94rem);font-weight:750;color:inherit;overflow-wrap:normal}
+.picture-slot.slot .mark{font-size:clamp(.58rem,1.5vw,.76rem)!important}
+.picture-slot.slot .mark:empty{display:none}
+.picture-slot:not(.filled) .value{color:var(--muted)}
+.picture-slot[data-shape=circle]{border-radius:50%}
+@media(max-width:460px){.picture-slot.slot{min-height:37px}.picture-slot.slot .mark{line-height:1.05}}
+.picture-bank .tile{user-select:none}.drag-ghost{position:fixed;z-index:20;pointer-events:none;transform:translate(-50%,-50%);box-shadow:0 3px 12px #18303138;background:var(--lime)}
+</style>
+</head>
+<body>
+<header class="hero">
+<svg class="helix" viewBox="0 0 360 250" aria-hidden="true"><g fill="none" stroke="#d7ff97" stroke-width="4" stroke-linecap="round"><path d="M-20 180C70 180 51 50 125 50S197 180 270 180 324 52 400 52"/><path d="M-20 50C70 50 51 180 125 180S197 50 270 50 324 180 400 180"/><path opacity=".55" d="M65 84v62m31-87v112m30-121v130m31-120v110m31-84v58m56-84v110m29-120v130m31-119v108m30-81v54"/></g></svg>
+<div class="wrap"><p class="eyebrow">Honors Biology · Chapter 5</p><h1>DNA Review Lab</h1><p>Pick what you want to practice. Build a model, place the pieces, and check your thinking. No timer. No required order.</p></div>
+</header>
+<main class="wrap">
+<section id="home" aria-labelledby="menu-title">
+<div class="menuhead"><h2 id="menu-title" tabindex="-1">What do you want to review?</h2><p>DNA structure, function &amp; replication</p></div>
+<div class="cards" id="cards"></div>
+<details class="help"><summary>How to move pieces</summary><p>Drag a tile to a labeled spot, or choose a tile and then choose its spot. With a keyboard, use Tab to move and Enter or Space to choose. Choose a filled spot with no tile selected to return that tile to the bank. You can check a partly finished model, reset a round, or leave at any point.</p></details>
+</section>
+<section id="practice" hidden aria-labelledby="module-title">
+<button class="back" id="menu">← All review topics</button>
+<div class="mode"><p class="eyebrow" id="tag"></p><h2 tabindex="-1" id="module-title"></h2><div id="tabs" class="toolbar" aria-label="Practice rounds"></div><div id="board"></div></div>
+</section>
+<div class="sr" role="status" aria-live="polite" aria-atomic="true" id="announce"></div>
+<noscript><p>Enable JavaScript to move the pieces in this review.</p></noscript>
+</main>
+<footer><div class="wrap">Honors Biology • Chapter 5 review. No sign-in, tracking, or submitted scores.</div></footer>
+<script>
+"use strict";
+const row=(label,answer,why="")=>({label,answer,why});
+const svg=(body)=>'<svg viewBox="0 0 560 136" aria-hidden="true">'+body+'</svg>';
+const line=(x,y,u,v,cls="backbone")=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" class="'+cls+'"/>';
+const txt=(x,y,s,cls="")=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" class="'+cls+'">'+s+'</text>';
+const diag=(alt,body)=>'<div class="diagram">'+svg(body)+'<p>'+alt+'</p></div>';
+const shape=(x,y,w,h=40)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="8" class="base"/>';
+const picture=(height,caption,art,targets)=>({height,caption,art,targets});
+const target=(x,y,w,empty,kind="")=>({x,y,w,empty,kind});
+const nucleotide=picture(185,"Simplified nucleotide: the circle links to the pentagon, and the pentagon links to the rectangle.",
+ line(76,90,486,90)+
+ '<circle cx="90" cy="90" r="55" class="base"/><polygon points="280,29 343,74 320,147 240,147 217,74" class="base"/><rect x="400" y="48" width="140" height="84" rx="12" class="base"/>'+
+ txt(90,170,"Circle","small-label")+txt(280,170,"Pentagon","small-label")+txt(470,170,"Rectangle","small-label"),
+ [target(90,90,98,"+"),target(280,90,108,"+"),target(470,90,132,"+")]);
+const seqDiagram=picture(190,"The upper strand reads 5′ to 3′ left to right. The bases across from it should pair, and the two strands should run in opposite directions.",
+ line(54,46,506,46)+line(54,144,506,144)+txt(32,51,"5′")+txt(528,51,"3′")+
+ [["A",125],["C",228],["T",332],["G",435]].map(([b,x])=>line(x,82,x,143,"bond dashed")+shape(x-24,47,48,34)+txt(x,71,b)).join(""),
+ [target(35,144,64,"?"),...([125,228,332,435].map(x=>target(x,143,73,"?"))),target(525,144,64,"?")]);
+const fork=(left)=>{
+ const tip=left?176:384,other=left?512:48,duplex=left?48:512;
+ return diag('The fork is moving '+(left?'left':'right')+'. The paired DNA is '+(left?'to the left':'to the right')+' of the fork. Upper template runs 3′ to 5′ left to right; lower runs 5′ to 3′ left to right.',line(other,39,tip,64)+line(other,103,tip,78)+line(tip,64,duplex,64)+line(tip,78,duplex,78)+txt(30,34,"3′")+txt(530,34,"5′")+txt(30,123,"5′")+txt(530,123,"3′")+txt(tip,27,left?"← Fork motion":"Fork motion →","em"));
+};
+const modules=[
+{icon:"Aa",title:"Vocabulary",sub:"Match terms to what they mean, then try a few clues.",rounds:[
+ {name:"Structure terms",prompt:"Match each description to a DNA structure term.",rows:[
+ row("One sugar, one phosphate, and one nitrogenous base","Nucleotide","A nucleotide is one building block, not a whole strand."),
+ row("Two-ring bases, A and G","Purines"),row("One-ring bases, C and T in DNA","Pyrimidines"),
+ row("The two strands run in opposite 5′/3′ directions","Antiparallel"),
+ row("Bases pair predictably: A with T and G with C","Complementary"),
+ row("The shape formed by the two twisted strands","Double helix")]},
+ {name:"Copying terms",prompt:"Pick the term that completes each clue.",rows:[
+ row("Place on DNA where copying begins","Origin of replication"),
+ row("Y-shaped region where DNA opens and new strands are copied","Replication fork"),
+ row("Short RNA starting piece","RNA primer","DNA polymerase needs an existing 3′ end to extend."),
+ row("Short DNA pieces made on the lagging strand","Okazaki fragments"),
+ row("Copying produces two molecules, each with one original and one new strand","Semiconservative replication"),
+ row("Phase of the eukaryotic cell cycle when nuclear DNA is copied","S phase")]}
+]},
+{icon:"⬡",title:"Nucleotides & DNA structure",sub:"Build a nucleotide and identify the bonds in a DNA model.",rounds:[
+ {name:"Build one nucleotide",prompt:"Drop each component onto its shape in the model.",picture:nucleotide,extras:["Ribose"],rows:[
+ row("Circle","Phosphate group","The phosphate and sugar contribute to the backbone."),
+ row("Pentagon","Deoxyribose","Deoxyribose is the sugar in DNA."),
+ row("Rectangle","Nitrogenous base","It can be A, T, G, or C. The sequence of bases stores information.")]},
+ {name:"Bonds & information",prompt:"Fill in each part of this DNA structure model.",rows:[
+ row("Connect adjacent nucleotides along one strand","Covalent bonds","Strong covalent bonds link the sugars and phosphates of neighboring nucleotides."),
+ row("Join complementary bases across the two strands","Hydrogen bonds","These can be disrupted to separate the strands without cutting the backbone."),
+ row("Stores the genetic information","Sequence of bases"),
+ row("Repeats along the outer edges","Sugar–phosphate backbone")]}
+]},
+{icon:"5′",title:"Base pairing & direction",sub:"Finish a DNA strand and practice reading the 5′ and 3′ ends.",rounds:[
+ {name:"Complete the strand",prompt:"Drop complementary bases and 5′/3′ labels directly onto the lower strand. You can reuse tiles.",picture:seqDiagram,repeat:true,rows:[
+ row("Lower left end","3′","The upper left end is 5′, so the lower left end must be 3′."),
+ row("Below A","T"),row("Below C","G"),row("Below T","A"),row("Below G","C"),row("Lower right end","5′") ]},
+ {name:"Read the arrows",prompt:"Match each arrow to what it represents during replication.",rows:[
+ row("Direction a DNA polymerase reads along the original strand","3′ → 5′","The template and its new strand are antiparallel."),
+ row("Direction new DNA grows, including each short fragment","5′ → 3′","New nucleotides are attached to the growing 3′ end."),
+ row("End where the next nucleotide is added","3′ end","This rule applies to both leading and lagging strands."),
+ row("True for every growing strand, no matter which way the fork moves","DNA is extended at its 3′ end")]}
+]},
+{icon:"→",title:"Enzymes & the fork",sub:"Match the enzymes to their jobs and put the steps for making a fragment in order.",rounds:[
+ {name:"Place the enzymes",prompt:"Put each enzyme at the stage or location where it does its job.",diagram:fork(false),rows:[
+ row("At the Y: unwinds the DNA and separates paired strands","Helicase"),
+ row("At the start of a new strand or fragment: makes a short RNA primer","Primase"),
+ row("At a growing 3′ end: adds complementary DNA nucleotides","DNA polymerase"),
+ row("At the nick between neighboring DNA fragments after primer replacement: seals the backbone","DNA ligase") ]},
+ {name:"Build a fragment",prompt:"Put the pieces of this simplified lagging-strand process in order. Start with a newly exposed template. Work on different fragments can overlap.",rows:[
+ row("1. Make the starting piece","Primase lays down an RNA primer"),
+ row("2. Extend from that start","DNA polymerase adds DNA to the 3′ end"),
+ row("3. Replace the temporary material","RNA primer is removed and replaced with DNA"),
+ row("4. Close the remaining break","DNA ligase seals the nick in the backbone") ],
+ question:{prompt:"Why does the lagging strand need more than one starting piece?",options:["Its template changes direction during replication.","As the fork opens, newly exposed sections need new starting points for DNA synthesis away from the fork.","DNA polymerase must change to building 3′ to 5′."],answer:1,why:"Each fragment grows 5′ to 3′ away from the fork. As the fork opens, another fragment can begin closer to it."}}
+]},
+{icon:"½",title:"What replication makes",sub:"Assemble daughter DNA and compare replication origins.",rounds:[
+ {name:"Build two daughter molecules",interchangeable:true,prompt:"Start with one DNA molecule. The two original strands separate. Fill both daughter molecules using each piece once.",layout:"lanes",rows:[
+ {heading:"Daughter molecule 1"},
+ row("Original strand","Original strand A"),
+ row("Pair it with","New strand copied from original A","Original A pairs with its own newly made complement."),
+ {heading:"Daughter molecule 2"},
+ row("Original strand","Original strand B"),
+ row("Pair it with","New strand copied from original B","Each daughter molecule has one original and one new strand.") ],
+ question:{prompt:"Which result explains the word semiconservative?",options:["Each daughter molecule retains one original strand.","The entire original double helix stays together.","Every strand in both molecules is newly made."],answer:0,why:"Each copy conserves one strand from the original double helix."}},
+ {name:"Compare start sites",prompt:"Match each description to the typical model it fits. Use tiles more than once.",repeat:true,rows:[
+ row("One origin on a typical bacterial chromosome","Typical bacterial model"),
+ row("Many origins on one linear nuclear chromosome","Eukaryotic model"),
+ row("Several parts of the same chromosome can be copied at once from multiple origins","Eukaryotic model"),
+ row("Base pairing guides copying","Both models"),
+ row("DNA polymerase builds 5′ to 3′","Both models") ]}
+]}
+];
+const el=id=>document.getElementById(id);
+const make=(tag,klass,content)=>{
+ const e=document.createElement(tag);
+ if(klass)e.className=klass;
+ if(content!==undefined)e.textContent=content;
+ if(tag==="button")e.type="button";
+ return e;
+};
+const shuffle=a=>{for(let i=a.length-1;i>0;--i){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const saved=new Map();
+let current=0,roundIndex=0,lastRound=[],state,model,slots,tiles,selected=null,questionButtons,review,feedback,lastCard,dragged=null;
+const say=t=>{el("announce").textContent=t;};
+let pointerDrag=null,suppressTileClickUntil=0;
+const clearPointer=()=>{if(pointerDrag?.ghost)pointerDrag.ghost.remove();pointerDrag=null;};
+const freezeDrag=()=>{clearPointer();dragged=null;document.querySelectorAll(".over").forEach(x=>x.classList.remove("over"));};
+const goHome=()=>{
+ el("home").hidden=false;el("practice").hidden=true;freezeDrag();
+ (lastCard||el("menu-title")).focus();window.scrollTo(0,0);
+};
+el("menu").addEventListener("click",goHome);
+modules.forEach((m,i)=>{
+ const card=make("button","card");
+ const icon=make("span","badge",m.icon);icon.setAttribute("aria-hidden","true");
+ const copy=make("span");copy.append(make("strong","",m.title),make("small","",m.sub));
+ const arrow=make("span","arrow","→");arrow.setAttribute("aria-hidden","true");
+ card.append(icon,copy,arrow);
+ card.addEventListener("click",()=>{
+  current=i;lastCard=card;el("home").hidden=true;el("practice").hidden=false;
+  el("module-title").textContent=m.title;
+  el("tag").textContent="Pick-your-own practice";
+  render(lastRound[i]||0,false);el("module-title").focus();window.scrollTo(0,0);
+ });
+ el("cards").append(card);
+});
+function render(index,focusTab){
+ freezeDrag();
+ roundIndex=index;lastRound[current]=index;selected=null;
+ const module=modules[current],def=module.rounds[index],key=current+":"+index;
+ model=def.rows.filter(x=>!x.heading);
+ if(!saved.has(key))saved.set(key,{order:shuffle([...new Set([...model.map(r=>r.answer),...(def.extras||[])])]),values:model.map(()=>null),choice:null,checked:false,live:false,visNotes:false});
+ state=saved.get(key);
+ slots=[];tiles=new Map();questionButtons=[];review=null;
+ el("tabs").replaceChildren();
+ module.rounds.forEach((r,i)=>{
+  const btn=make("button","tab",r.name);
+  btn.setAttribute("aria-current",String(i===index));
+  btn.addEventListener("click",()=>render(i,true));el("tabs").append(btn);
+ });
+ const board=el("board");board.replaceChildren(make("p","instruction",def.prompt));
+ if(def.diagram){
+  const d=make("div");d.innerHTML=def.diagram;board.append(d.firstElementChild);
+ }
+ const bankbox=make("div","bankbox"),bank=make("div","bank");
+ bank.setAttribute("role","group");bank.setAttribute("aria-label","Tile bank");
+ bankbox.append(make("strong","","Tile bank"),bank);
+ if(def.picture)bankbox.classList.add("picture-bank");
+ for(const item of state.order){
+  const t=make("button","tile",item);
+  t.addEventListener("click",e=>{if(e.detail&&performance.now()<suppressTileClickUntil)return;selected=selected===item?null:item;update();say(selected?selected+" selected. Choose a spot.":"Selection cleared.");});
+  if(def.picture)t.addEventListener("pointerdown",e=>{
+   if(e.button!==0||e.pointerType!=="mouse"||t.disabled)return;
+   pointerDrag={id:e.pointerId,item,x:e.clientX,y:e.clientY,ghost:null};
+  });
+  t.addEventListener("dragstart",e=>{
+   if(t.disabled){e.preventDefault();return;}
+   dragged=item;
+   e.dataTransfer.setData("text/plain",item);
+   e.dataTransfer.effectAllowed="move";
+  });
+  t.addEventListener("dragend",freezeDrag);
+  tiles.set(item,t);bank.append(t);
+ }
+ bankbox.append(make("p","tip","Drag or choose a tile, then its spot. To remove a placed tile, choose its spot with no tile selected."));
+ board.append(bankbox);
+ const grid=make("div",def.picture?"model-stage":"slotgrid "+(def.layout||""));
+ if(def.picture){
+  grid.innerHTML='<svg viewBox="0 0 560 '+def.picture.height+'" aria-hidden="true">'+def.picture.art+'</svg>';
+  grid.setAttribute("aria-describedby","picture-caption");
+ }
+ grid.setAttribute("role","group");grid.setAttribute("aria-label","Model positions");
+ let i=0;
+ for(const r of def.rows){
+  if(r.heading){grid.append(make("div","lanehead",r.heading));continue;}
+  const n=i++;
+  const s=make("button",def.picture?"slot picture-slot":"slot"),label=make("b",def.picture?"sr":"",r.label),value=make("span","value"),mark=make("span","mark");
+  if(def.picture){
+   const spot=def.picture.targets[n];
+   s.style.left=(spot.x/5.6)+"%";s.style.top=(spot.y/def.picture.height*100)+"%";s.style.width=(spot.w/5.6)+"%";
+   if(spot.kind)s.dataset.shape=spot.kind;
+  }
+  s.append(label,value,mark);
+  s.addEventListener("click",()=>{if(selected!==null)place(n,selected);else if(state.values[n]!==null)place(n,null);else say("Choose a tile first.");});
+  s.addEventListener("dragover",e=>{if(dragged!==null){e.preventDefault();e.dataTransfer.dropEffect="move";s.classList.add("over");}});
+  s.addEventListener("dragleave",()=>s.classList.remove("over"));
+  s.addEventListener("drop",e=>{if(dragged!==null){e.preventDefault();place(n,dragged);freezeDrag();}});
+  s.dataset.slotIndex=String(n);
+  slots.push({s,value,mark});grid.append(s);
+ }
+ if(def.picture){
+  const wrap=make("div","interactive-diagram"),caption=make("p","picture-caption",def.picture.caption);
+  caption.id="picture-caption";wrap.append(grid,caption);board.append(wrap);
+ }else board.append(grid);
+ if(def.question){
+  const q=make("div","question");q.setAttribute("role","group");q.setAttribute("aria-labelledby","second-question");
+  const label=make("strong","",def.question.prompt);label.id="second-question";q.append(label);
+  def.question.options.forEach((item,n)=>{
+   const b=make("button","choice",item);
+   b.addEventListener("click",()=>{state.choice=state.choice===n?null:n;clearCheck();update();});
+   questionButtons.push(b);q.append(b);
+  });board.append(q);
+ }
+ const actions=make("div","actions");
+ const check=make("button","primary","Check my work");check.id="check";
+ check.addEventListener("click",()=>{state.checked=true;update();});
+ const reset=make("button","secondary","Reset round");
+ reset.addEventListener("click",()=>{
+  state.values.fill(null);state.choice=null;selected=null;clearCheck();update();say("Round reset.");
+ });
+ const live=make("label","live-control"), input=make("input");
+ input.type="checkbox";input.checked=state.live;
+ input.addEventListener("change",()=>{state.live=input.checked;state.visNotes=false;update();});
+ live.append(input,document.createTextNode("Check as I go"));
+ actions.append(check,reset,live);
+ if(index<module.rounds.length-1){
+  const next=make("button","next","Try another round →");next.addEventListener("click",()=>render(index+1,true));actions.append(next);
+ }board.append(actions);
+ feedback=make("div","feedback");feedback.id="feedback";feedback.setAttribute("role","status");board.append(feedback);
+ review=make("details","review");review.addEventListener("toggle",()=>{stateForReview.visNotes=reviewForState.open;});
+ const stateForReview=state,reviewForState=review;
+ board.append(review);update();
+ if(focusTab)el("tabs").children[index].focus();
+}
+function clearCheck(){state.checked=false;state.visNotes=false;}
+function place(n,item){
+ state.values[n]=item;selected=null;clearCheck();update();
+ say(item===null?"Tile returned to the bank.":item+" placed at "+model[n].label+".");
+}
+function update(){
+ const def=modules[current].rounds[roundIndex];
+ const used=new Set(state.values.filter(v=>v!==null));
+ for(const [label,b] of tiles){
+  b.disabled=!def.repeat&&used.has(label);
+  b.draggable=!def.picture&&!b.disabled;
+  b.setAttribute("aria-pressed",String(label===selected));
+ }
+ // Daughter molecules can be numbered either way. Grade the best of the two valid arrangements.
+ let solution=model;
+ if(def.interchangeable){
+  const order=[2,3,0,1];
+  const score=a=>a.reduce((n,r,i)=>n+Number(r.answer===state.values[i]),0);
+  const alternate=order.map((i,n)=>({...model[i],label:model[n].label}));
+  if(score(alternate)>score(model))solution=alternate;
+ }
+ const grading=state.checked||state.live;
+ let correct=0,filled=0;
+ for(let n=0;n<model.length;n++){
+  const {s,value,mark}=slots[n],v=state.values[n],r=solution[n],isCorrect=v===r.answer;
+  if(v!==null)filled++;
+  if(isCorrect)correct++;
+  s.classList.toggle("filled",v!==null);
+  s.classList.toggle("good",grading&&isCorrect);
+  s.classList.toggle("bad",grading&&v!==null&&!isCorrect);
+  value.textContent=v??(def.picture?def.picture.targets[n].empty:"Place a tile");
+  mark.textContent=grading?(isCorrect?"✓ Correct":v!==null?"✕ Try again":state.checked&&!def.picture?"Not filled":""):"";
+  if(def.picture)s.setAttribute("aria-label",model[n].label+". "+(v??"No replacement placed")+(mark.textContent?". "+mark.textContent:""));
+ }
+ let message="";
+ if(state.checked||(state.live&&(filled>0||state.choice!==null))){
+  message=(correct===model.length?"All "+model.length+" placements correct.":correct+" of "+model.length+" placements correct.")+(filled<model.length?" "+(model.length-filled)+" still to fill.":"");
+  if(def.question){
+   const q=def.question;
+   message+=state.choice===null?" Try the reasoning question, too.":state.choice===q.answer?" Reasoning: correct. "+q.why:" Reasoning: try again.";
+  }
+ }
+ feedback.textContent=message;
+ questionButtons.forEach((b,i)=>b.setAttribute("aria-pressed",String(state.choice===i)));
+ review.hidden=!state.checked;
+ if(state.checked){
+  const summary=make("summary","",correct===model.length?"Why these placements work":"Show explanations and correct placements");
+  const ul=make("ul");
+  solution.forEach(r=>ul.append(make("li","",r.label+" → "+r.answer+(r.why?" · "+r.why:""))));
+  if(def.question)ul.append(make("li","",def.question.why));
+  review.replaceChildren(summary,ul);review.open=state.visNotes;
+ }else review.open=false;
+}
+const positionedSlot=e=>document.elementFromPoint(e.clientX,e.clientY)?.closest(".picture-slot");
+document.addEventListener("pointermove",e=>{
+ if(!pointerDrag||pointerDrag.id!==e.pointerId)return;
+ if(e.buttons===0){freezeDrag();return;}
+ if(!pointerDrag.ghost&&Math.hypot(e.clientX-pointerDrag.x,e.clientY-pointerDrag.y)<7)return;
+ if(!pointerDrag.ghost){
+  pointerDrag.ghost=make("div","tile drag-ghost",pointerDrag.item);
+  pointerDrag.ghost.setAttribute("aria-hidden","true");document.body.append(pointerDrag.ghost);
+ }
+ pointerDrag.ghost.style.left=e.clientX+"px";pointerDrag.ghost.style.top=e.clientY+"px";
+ document.querySelectorAll(".picture-slot.over").forEach(node=>node.classList.remove("over"));
+ positionedSlot(e)?.classList.add("over");
+});
+document.addEventListener("pointerup",e=>{
+ if(!pointerDrag||pointerDrag.id!==e.pointerId)return;
+ const moved=pointerDrag.ghost||Math.hypot(e.clientX-pointerDrag.x,e.clientY-pointerDrag.y)>=7;
+ const target=moved?positionedSlot(e):null,item=pointerDrag.item;
+ if(moved)suppressTileClickUntil=performance.now()+175;
+ freezeDrag();
+ if(target)place(Number(target.dataset.slotIndex),item);
+});
+document.addEventListener("pointercancel",freezeDrag);
+window.addEventListener("blur",freezeDrag);
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&!el("practice").hidden&&selected!==null){selected=null;update();say("Selection cleared.");}
+});
+</script>
+</body>
+</html>
